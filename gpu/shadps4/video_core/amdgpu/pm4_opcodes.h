@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <magic_enum/magic_enum.hpp>
 #include "common/types.h"
 
 namespace AmdGpu {
@@ -76,3 +77,9 @@ enum class PM4ItOpcode : u32 {
 };
 
 } // namespace AmdGpu
+
+template <>
+struct magic_enum::customize::enum_range<AmdGpu::PM4ItOpcode> {
+    static constexpr int min = 0;
+    static constexpr int max = 0xFF;
+};
